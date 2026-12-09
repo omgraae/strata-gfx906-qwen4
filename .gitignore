@@ -1,0 +1,8 @@
+Strata/
+models/
+prepared/
+*.gguf
+*.bin
+*.log
+.venv/
+__pycache__/

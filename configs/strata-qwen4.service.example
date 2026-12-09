@@ -1,0 +1,24 @@
+[Unit]
+Description=Strata LLM Inference Server (Qwen4-35B-A3B GSQ-RCO IQ3_XXS on 2x gfx906)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+Group=YOUR_USER
+SupplementaryGroups=video render
+WorkingDirectory=/opt/strata-qwen4
+Environment=PYTHONPATH=/opt/strata-qwen4/Strata/terminal
+Environment=HSA_ENABLE_COREDUMP=0
+Environment=STRATA_NO_ARENA_THP=1
+Environment=PATH=/opt/rocm/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/strata-qwen4/Strata/.venv/bin/python3 -m serve.server --engine strata --config /opt/strata-qwen4/strata-qwen4-2xmi50.json --host 0.0.0.0 --port 8080 --no-api-key
+Restart=on-failure
+RestartSec=5
+LimitMEMLOCK=infinity
+LimitNOFILE=65536
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+{
+  "exe": "/opt/strata-qwen4/Strata/build-906-q4lite/strata",
+  "model_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+  "tokenizer": "/opt/strata-qwen4/prepared/pack-iq3_xxs-trunk40/tokenizer",
+  "host": "0.0.0.0",
+  "port": 8080,
+  "api_key": "none",
+  "parallel": 2,
+  "env_to_user": true,
+  "args": [
+    "--pack", "/opt/strata-qwen4/prepared/pack-iq3_xxs-trunk40",
+    "--native", "/opt/strata-qwen4/prepared/qwen4-35b-a3b-iq3_xxs-trunk40.gguf",
+    "--native-dense-gguf", "/opt/strata-qwen4/prepared/qwen4-35b-a3b-iq3_xxs-trunk40.gguf",
+    "--ple-gguf", "/opt/strata-qwen4/models/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+    "--expert-profile", "/opt/strata-qwen4/prepared/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "2048",
+    "--no-prefill-borrow",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--mtp", "/opt/strata-qwen4/prepared/mtp-rt-blk40",
+    "--spec", "3",
+    "--spec-min-p", "0.5",
+    "--vram-reserve-mib", "512",
+    "--pipeline-windows", "2"
+  ],
+  "gpu": [0, 1],
+  "layer_split": "auto",
+  "backend": "hip",
+  "env": {
+    "HSA_ENABLE_COREDUMP": "0",
+    "STRATA_NO_ARENA_THP": "1"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "strata/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+  "small_model": "strata/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+  "compaction": {
+    "auto": true,
+    "buffer": 32768
+  },
+  "share": "disabled",
+  "providers": {
+    "strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Strata (local 2x MI50)",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "strata-local"
+      },
+      "models": {
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS": {
+          "name": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS (Strata)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high"],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 262144,
+            "input": 229376,
+            "output": 32768
+          }
+        }
+      }
+    }
+  }
+}
